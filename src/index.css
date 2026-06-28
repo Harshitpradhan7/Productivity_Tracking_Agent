@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-bg: #0A0A0C;
+  --color-cyber-card: rgba(15, 15, 18, 0.75);
+  --color-cyber-card-border: rgba(255, 255, 255, 0.08);
+  --color-cyber-green: #00FF66;
+  --color-cyber-green-glow: rgba(0, 255, 102, 0.15);
+  --color-cyber-red: #FF3B30;
+  --color-cyber-red-glow: rgba(255, 59, 48, 0.15);
+  --color-cyber-orange: #FF9500;
+  --color-cyber-orange-glow: rgba(255, 149, 0, 0.15);
+  --color-cyber-blue: #00F0FF;
+  --color-cyber-blue-glow: rgba(0, 240, 255, 0.15);
+  --color-cyber-purple: #9D4EDD;
+  --color-cyber-purple-glow: rgba(157, 78, 221, 0.15);
+  --color-cyber-border-glow: rgba(0, 240, 255, 0.3);
+  
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Custom global rules for cyberpunk aesthetics */
+html, body {
+  background-color: #0A0A0C;
+  color: #E2E8F0;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(157, 78, 221, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 240, 255, 0.05) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, rgba(0, 255, 102, 0.03) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+#root {
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cyberpunk Glows and Glassmorphism */
+.glass-panel {
+  background: rgba(15, 15, 18, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+.cyber-glow-green {
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.1);
+  border-color: rgba(0, 255, 102, 0.2);
+}
+
+.cyber-glow-green:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 102, 0.25);
+  border-color: rgba(0, 255, 102, 0.4);
+}
+
+.cyber-glow-blue {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.2);
+}
+
+.cyber-glow-blue:hover {
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
+  border-color: rgba(0, 240, 255, 0.4);
+}
+
+.cyber-glow-red {
+  box-shadow: 0 0 15px rgba(255, 59, 48, 0.1);
+  border-color: rgba(255, 59, 48, 0.2);
+}
+
+.cyber-glow-red:hover {
+  box-shadow: 0 0 25px rgba(255, 59, 48, 0.25);
+  border-color: rgba(255, 59, 48, 0.4);
+}
+
+.cyber-glow-orange {
+  box-shadow: 0 0 15px rgba(255, 149, 0, 0.1);
+  border-color: rgba(255, 149, 0, 0.2);
+}
+
+.cyber-glow-orange:hover {
+  box-shadow: 0 0 25px rgba(255, 149, 0, 0.25);
+  border-color: rgba(255, 149, 0, 0.4);
+}
+
+/* Pulsating Animation for Badges */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 10px currentColor;
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(0.98);
+    box-shadow: 0 0 4px currentColor;
+  }
+}
+
+.pulse-badge-green {
+  color: #00FF66;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.pulse-badge-red {
+  color: #FF3B30;
+  animation: pulse-glow 1.5s infinite ease-in-out;
+}
+
+.pulse-badge-orange {
+  color: #FF9500;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1C1C24;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E2E38;
+}
+
+/* Custom Range Slider Styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: #1C1C24;
+  height: 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px; /* Centers thumb on the track */
+  background-color: #00F0FF;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  transition: all 0.1s ease;
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  background-color: #00FF66;
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.8);
+  transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-track {
+  background: #1C1C24;
+  height: 6px;
+  border-radius: 3px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  background-color: #00F0FF;
+  border: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+}
+
+/* Subtle HUD grid overlay pattern */
+.hud-grid-background {
+  position: relative;
+}
+.hud-grid-background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  z-index: -1;
+}
+
+/* Sci-fi Corner Brackets for Cards */
+.tech-borders {
+  position: relative;
+}
+.tech-borders::before,
+.tech-borders::after,
+.tech-borders > .tech-corner-bottom::before,
+.tech-borders > .tech-corner-bottom::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: rgba(0, 240, 255, 0.4);
+  border-style: solid;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Top Left */
+.tech-borders::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+/* Top Right */
+.tech-borders::after {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+/* Bottom Left */
+.tech-borders > .tech-corner-bottom::before {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+/* Bottom Right */
+.tech-borders > .tech-corner-bottom::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* Glowing Border on Hover */
+.tech-borders:hover::before,
+.tech-borders:hover::after,
+.tech-borders:hover > .tech-corner-bottom::before,
+.tech-borders:hover > .tech-corner-bottom::after {
+  border-color: #00FF66;
+  width: 12px;
+  height: 12px;
+}
+
+/* Cyber Neon Heading Animation */
+@keyframes cyber-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.cyber-animated-title {
+  background: linear-gradient(-45deg, #00F0FF, #9D4EDD, #00FF66, #FF9500);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: cyber-gradient-shift 10s ease infinite;
+}
